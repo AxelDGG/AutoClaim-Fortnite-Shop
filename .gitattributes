@@ -1,0 +1,4 @@
+* text=auto
+*.bat text eol=crlf
+app/LEEME.txt text eol=crlf
+app/instalador.iss text eol=crlf

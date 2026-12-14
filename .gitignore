@@ -1,0 +1,7 @@
+registros/
+dist/
+__pycache__/
+*.pyc
+app/build/
+vista_real_app.png
+fondos_generados.png

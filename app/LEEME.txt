@@ -1,0 +1,78 @@
+SAQUEO DE TIENDA
+================
+Reclama por ti todo lo que diga GRATIS en la tienda de Fortnite.
+La ventana solo tiene dos botones: Iniciar y Parar.
+No tiene marco: se mueve arrastrándola desde el fondo, y arriba a la derecha
+están los botones de minimizar y cerrar.
+
+
+INSTALAR
+--------
+1. Abre  dist\SaqueoTienda-Setup.exe  (doble clic). No pide permisos de administrador.
+2. Si Windows muestra "Windows protegió su PC", pulsa "Más información" y luego
+   "Ejecutar de todas formas" (sale porque el instalador no está firmado).
+3. Siguiente, Instalar. Queda un acceso "Saqueo de tienda" en el menú Inicio
+   (y en el escritorio si marcas esa casilla).
+
+Para quitarla: Configuración > Aplicaciones > Aplicaciones instaladas >
+Saqueo de tienda > Desinstalar. Los registros de Documentos no se borran.
+
+
+USAR
+----
+1. Abre Fortnite y entra a la pestaña TIENDA.
+   El juego debe estar en "Pantalla completa en ventana" (o en ventana).
+2. Abre "Saqueo de tienda" y pulsa Iniciar.
+   La app trae Fortnite al frente, se minimiza y empieza a reclamar.
+3. No muevas el ratón mientras trabaja.
+4. Para detenerla: pulsa F9 (lo más cómodo, sin salir del juego), o abre la
+   ventana de la app desde la barra de tareas y pulsa Parar.
+   Mientras la ventana de la app esté delante, la corrida queda en pausa y no
+   toca nada: pulsa Parar para detenerla o vuelve a Fortnite para que siga.
+   Si la dejas en pausa unos 30 segundos, se detiene sola.
+5. Al terminar suena un aviso, la ventana vuelve y muestra cuántos reclamó.
+
+Nunca hace clic si Fortnite no es la ventana activa. Si otra ventana (un aviso,
+otra app) tapa el juego a media corrida, trae Fortnite de vuelta al frente.
+
+Se detiene sola al llegar a las secciones de dinero real, y también si algo no
+cuadra (por ejemplo, si el saldo de pavos baja).
+
+
+REGISTROS
+---------
+Cada corrida guarda su registro y capturas en una carpeta con la fecha y la hora:
+
+    Documentos\Saqueo de tienda\registros\
+
+El enlace "Abrir registros" de la ventana abre esa carpeta.
+(Si Windows no deja escribir en Documentos, se usa
+%LOCALAPPDATA%\SaqueoTienda\registros.)
+
+
+RECONSTRUIR (si cambia saqueo_tienda.py)
+----------------------------------------
+Doble clic en  app\construir.bat.  Hace todo solo:
+  1. instala lo que falte (PyInstaller y los componentes de Python; Inno Setup
+     con winget, solo para tu usuario);
+  2. empaqueta app\saqueo_app.py junto con el saqueo_tienda.py de la carpeta de
+     arriba, tal como esté en ese momento;
+  3. ejecuta la autoprueba del ejecutable (no abre ventanas ni toca el juego) y
+     deja el resultado en dist\autoprueba.txt;
+  4. crea dist\SaqueoTienda-Setup.exe.
+Después instala el nuevo Setup encima del anterior (cierra la app antes).
+
+Archivos de app\:
+  saqueo_app.py      la ventana (Iniciar / Parar, dibujada por la app) y la autoprueba
+  SaqueoTienda.spec  receta de PyInstaller
+  instalador.iss     receta del instalador (Inno Setup)
+  construir.bat      rehace todo
+  fondo.png          imagen de fondo de la ventana. Para cambiarla, pon otra con el
+                     mismo nombre y reconstruye; qué parte se ve y lo transparente
+                     del recuadro se ajustan al principio de la sección "La ventana"
+                     de saqueo_app.py (FONDO_ENFOQUE, OPACIDAD_TARJETA,
+                     DESENFOQUE_TARJETA)
+  icono.ico          icono (se puede redibujar con hacer_icono.py)
+
+Probar la ventana sin instalar:   python app\saqueo_app.py
+Autoprueba sin instalar:          python app\saqueo_app.py --autoprueba resultado.txt
