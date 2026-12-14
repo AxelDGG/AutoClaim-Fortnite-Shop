@@ -72,7 +72,9 @@ Archivos de app\:
                      del recuadro se ajustan al principio de la sección "La ventana"
                      de saqueo_app.py (FONDO_ENFOQUE, OPACIDAD_TARJETA,
                      DESENFOQUE_TARJETA)
-  icono.ico          icono (se puede redibujar con hacer_icono.py)
+  icono.svg          icono de la app (el token dorado), en vector
+  icono.ico          el mismo icono para Windows; si cambias icono.svg,
+                     regenéralo con: python app\hacer_icono.py
 
 Probar la ventana sin instalar:   python app\saqueo_app.py
 Autoprueba sin instalar:          python app\saqueo_app.py --autoprueba resultado.txt
