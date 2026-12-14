@@ -1145,7 +1145,7 @@ class Saqueo:
                     self.fallos_seguidos += 1
                     if self.fallos_seguidos >= MAX_FALLOS_SEGUIDOS:
                         raise Abortar(f"{MAX_FALLOS_SEGUIDOS} fallos seguidos al reclamar. "
-                                      "Pidele a Claude que revise la carpeta registros.")
+                                      "Revisa las capturas de la carpeta registros para ver que paso.")
                 self.aparcar()
                 dormir(0.3)
                 if self.maximo and len(self.reclamados) >= self.maximo:
